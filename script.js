@@ -41,6 +41,11 @@ function applyLang(lang, updateUrl) {
     if (el.dataset.pt === undefined) el.dataset.pt = el.innerHTML;
     el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.pt;
   });
+  // Troca o link de arquivos por idioma (ex: currículo PT/EN)
+  document.querySelectorAll('[data-href-en]').forEach((el) => {
+    if (el.dataset.hrefPt === undefined) el.dataset.hrefPt = el.getAttribute('href');
+    el.setAttribute('href', lang === 'en' ? el.dataset.hrefEn : el.dataset.hrefPt);
+  });
   document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
   document.title = I18N_TITLE[lang] || I18N_TITLE.pt;
   if (langToggle) langToggle.textContent = lang === 'en' ? 'PT' : 'EN';
