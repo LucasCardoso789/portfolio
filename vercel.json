@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/en", "destination": "/index.html" },
+    { "source": "/en", "destination": "/en.html" },
     { "source": "/pt", "destination": "/index.html" }
   ]
 }
